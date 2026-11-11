@@ -1,5 +1,5 @@
-# Supplementary Material for: Screening of OLED emitters by excited-state general extended Tight-Binding"
-### Benedikt Bädorf, orge Arturo Campos Gonzalez Angulo, Andreas Hansen, Alán Aspuru-Guzik, Stefan Grimme, Thomas Froitzheim
+# Supplementary Material for: "Screening of OLED emitters by excited-state general extended Tight-Binding"
+### Benedikt Bädorf, Jorge Arturo Campos Gonzalez Angulo, Andreas Hansen, Alán Aspuru-Guzik, Stefan Grimme, Thomas Froitzheim
 ### Preprint: XXX
 ### Paper: XXX
 ### Contact: froitzheim@uni-bonn.de
