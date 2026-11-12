@@ -1,0 +1,1730 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.0  -  RELEASE   -
+                                (GIT: $679e74b$)
+                          ($2025-06-10 18:02:51 +0200$)
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell SINGLE_THREADED
+        Core in use  :  Haswell
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Thu Sep 25 20:53:15 2025
+  * Host name:     s162
+  * Process ID:    16361
+  * Working dir.:  /tmp1/baedorf/9567182
+  ***********************************
+
+NOTE: MaxCore=12000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+Using LibXC functional ID 478 : Long-range corrected PBE (LC-wPBE) by Vydrov and Scuseria
+[ 1]  O. A. Vydrov and G. E. Scuseria.,  J. Chem. Phys. 125, 234109 (2006)
+Using LibXC functional ID 478 : Long-range corrected PBE (LC-wPBE) by Vydrov and Scuseria
+[ 1]  O. A. Vydrov and G. E. Scuseria.,  J. Chem. Phys. 125, 234109 (2006)
+
+
+***************************************
+The coordinates will be read from file: struc.xyz
+***************************************
+
+
+Your calculation utilizes LibXC
+by S. Lehtola, C. Steigemann, M. J. T. Oliveira & M. A. L. Marques
+Please cite in your paper:
+Lehtola, S.; Steigemann, C.; Oliveira, M.J.T.; Marques, M. A. L. Software X, 7, (2018), 1.
+   
+
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-SVP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: DeltaSCF: betaconf was given, assuming UHF/UKS!
+
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = orca.inp
+|  1> !  UKS def2-SVP def2/J deltaSCF DefGrid2 RIJCOSX TightSCF
+|  2> ! NODIIS MOREAD
+|  3> 
+|  4> %moinp "inp_orb.gbw"
+|  5> 
+|  6> %scf
+|  7> pmom true
+|  8> maxiter 250
+|  9> keepinitialref true
+| 10> alphaconf 1,1,1,0,1,0
+| 11> betaconf  1,0,1,0,0,0
+| 12> end
+| 13> 
+| 14> %maxcore 12000
+| 15> 
+| 16> %method
+| 17> method dft
+| 18> functional hyb_gga_xc_lc_wpbe
+| 19> extparamxc "_omega" 0.175
+| 20> end
+| 21> 
+| 22> %pal
+| 23> nprocs 4
+| 24> end
+| 25> 
+| 26> * xyzfile 0 3 struc.xyz
+| 27> 
+| 28>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  C     -0.581290    1.269370    0.000060
+  N     -1.893260    1.379870    0.000440
+  C     -2.610920    0.246550    0.001210
+  N     -2.118110   -1.001050    0.001630
+  C     -0.808600   -1.138030    0.001260
+  N     -0.000020   -0.000000    0.000470
+  C      1.389850   -0.131240    0.000080
+  N      1.926030   -1.333770    0.000480
+  C      1.092020   -2.384410    0.001240
+  N     -0.248290   -2.329470    0.001640
+  N      2.141550    0.949720   -0.000670
+  C      1.518920    2.137900   -0.001030
+  N      0.192070    2.334940   -0.000700
+  N      2.298540    3.234970   -0.001810
+  N     -3.950820    0.373330    0.001590
+  N      1.652260   -3.608190    0.001630
+  C     -4.834550   -0.771290    0.002440
+  C     -4.603240    1.663900    0.001250
+  C      0.861560   -4.819020    0.002460
+  C      3.085380   -3.801510    0.001260
+  C      3.742410    3.154990   -0.002250
+  C      1.748490    4.572340   -0.002320
+  H      0.665370    4.524260   -0.001950
+  H      2.089700    5.114370   -0.888870
+  H      2.090250    5.115270    0.883470
+  H      4.052590    2.116110   -0.001690
+  H      4.142810    3.656320    0.883480
+  H      4.142230    3.655180   -0.888890
+  H     -3.858460    2.451790    0.000530
+  H     -5.236580    1.760510    0.887670
+  H     -5.237360    1.759630   -0.884700
+  H     -4.252260   -1.685780    0.002550
+  H     -5.475480   -0.746720   -0.883450
+  H     -5.474710   -0.746010    0.888860
+  H      3.586910   -2.840420    0.000650
+  H      3.383510   -4.369300   -0.884700
+  H      3.384080   -4.368470    0.887560
+  H     -0.193510   -4.569750    0.002690
+  H      1.096050   -5.415350    0.888800
+  H      1.095460   -5.416170   -0.883490
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 C     6.0000    0    12.011   -1.098479    2.398762    0.000113
+   1 N     7.0000    0    14.007   -3.577743    2.607576    0.000831
+   2 C     6.0000    0    12.011   -4.933924    0.465912    0.002287
+   3 N     7.0000    0    14.007   -4.002648   -1.891710    0.003080
+   4 C     6.0000    0    12.011   -1.528033   -2.150565    0.002381
+   5 N     7.0000    0    14.007   -0.000038   -0.000000    0.000888
+   6 C     6.0000    0    12.011    2.626436   -0.248008    0.000151
+   7 N     7.0000    0    14.007    3.639669   -2.520460    0.000907
+   8 C     6.0000    0    12.011    2.063619   -4.505882    0.002343
+   9 N     7.0000    0    14.007   -0.469200   -4.402060    0.003099
+  10 N     7.0000    0    14.007    4.046943    1.794711   -0.001266
+  11 C     6.0000    0    12.011    2.870343    4.040046   -0.001946
+  12 N     7.0000    0    14.007    0.362960    4.412397   -0.001323
+  13 N     7.0000    0    14.007    4.343611    6.113207   -0.003420
+  14 N     7.0000    0    14.007   -7.465968    0.705491    0.003005
+  15 N     7.0000    0    14.007    3.122319   -6.818491    0.003080
+  16 C     6.0000    0    12.011   -9.135975   -1.457527    0.004611
+  17 C     6.0000    0    12.011   -8.698863    3.144315    0.002362
+  18 C     6.0000    0    12.011    1.628112   -9.106628    0.004649
+  19 C     6.0000    0    12.011    5.830523   -7.183813    0.002381
+  20 C     6.0000    0    12.011    7.072130    5.962067   -0.004252
+  21 C     6.0000    0    12.011    3.304167    8.640470   -0.004384
+  22 H     1.0000    0     1.008    1.257367    8.549612   -0.003685
+  23 H     1.0000    0     1.008    3.948961    9.664759   -1.679721
+  24 H     1.0000    0     1.008    3.950000    9.666459    1.669516
+  25 H     1.0000    0     1.008    7.658285    3.998868   -0.003194
+  26 H     1.0000    0     1.008    7.828776    6.909443    1.669535
+  27 H     1.0000    0     1.008    7.827680    6.907289   -1.679759
+  28 H     1.0000    0     1.008   -7.291433    4.633212    0.001002
+  29 H     1.0000    0     1.008   -9.895702    3.326882    1.677453
+  30 H     1.0000    0     1.008   -9.897176    3.325219   -1.671841
+  31 H     1.0000    0     1.008   -8.035607   -3.185663    0.004819
+  32 H     1.0000    0     1.008  -10.347158   -1.411096   -1.669479
+  33 H     1.0000    0     1.008  -10.345703   -1.409755    1.679702
+  34 H     1.0000    0     1.008    6.778278   -5.367616    0.001228
+  35 H     1.0000    0     1.008    6.393907   -8.256780   -1.671841
+  36 H     1.0000    0     1.008    6.394984   -8.255212    1.677245
+  37 H     1.0000    0     1.008   -0.365681   -8.635576    0.005083
+  38 H     1.0000    0     1.008    2.071234  -10.233528    1.679589
+  39 H     1.0000    0     1.008    2.070119  -10.235078   -1.669554
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ C      0   0   0     0.000000000000     0.00000000     0.00000000
+ N      1   0   0     1.316615234341     0.00000000     0.00000000
+ C      2   1   0     1.341436055464   117.52915770     0.00000000
+ N      3   2   1     1.341405096345   126.10216778     0.00000000
+ C      4   3   2     1.316654889255   117.52598041     0.00000000
+ N      5   4   3     1.396035286588   119.42247091     0.00000000
+ C      6   5   4     1.396052544355   119.99989913   179.99956388
+ N      7   6   5     1.316650125622   119.42518872     0.00000000
+ C      8   7   6     1.341423746361   117.52608396     0.00000000
+ N      5   4   3     1.316615628838   121.15829016   179.99956101
+ N      7   6   5     1.316635095271   119.42054755   179.99975447
+ C     11   7   6     1.341432055268   117.52980336     0.00000000
+ N      1   2   3     1.316634228668   121.15672233   179.99981892
+ N     12  11   7     1.345871664647   116.94550898   180.00064300
+ N      3   2   1     1.345884587474   116.93832540   180.00007312
+ N      9   8   7     1.345922173864   116.95900224   179.99940437
+ C     15   3   2     1.446075509716   122.26558119   180.00094479
+ C     15   3   2     1.446106115366   122.22307155     0.00000000
+ C     16   9   8     1.446138467713   122.25648214   179.99956700
+ C     16   9   8     1.446100167243   122.28055904     0.00000000
+ C     14  12  11     1.446083528327   122.22853149     0.00000000
+ C     14  12  11     1.446068386868   122.24395596   179.99742446
+ H     22  14  12     1.084186680282   109.81527194     0.00000000
+ H     22  14  12     1.093705484808   109.87415622   239.49285082
+ H     22  14  12     1.093707825061   109.87400451   120.50903903
+ H     21  14  12     1.084197214717   109.79464793     0.00000000
+ H     21  14  12     1.093695369744   109.87317605   239.48475598
+ H     21  14  12     1.093698568208   109.87440885   120.49626693
+ H     18  15   3     1.084190213431   109.79325895     0.00000000
+ H     18  15   3     1.093706297001   109.87051992   239.49916583
+ H     18  15   3     1.093700054768   109.86970562   120.51630278
+ H     17  15   3     1.084137268200   109.84281208     0.00000000
+ H     17  15   3     1.093707475470   109.86895137   239.47980835
+ H     17  15   3     1.093702116849   109.86956557   120.50487308
+ H     20  16   9     1.084078733810   109.87460414     0.00000000
+ H     20  16   9     1.093705674576   109.86155600   239.47974888
+ H     20  16   9     1.093706094707   109.86157450   120.51992612
+ H     19  16   9     1.084116364003   109.85256603     0.00000000
+ H     19  16   9     1.093706370376   109.86213628   239.48098093
+ H     19  16   9     1.093711449606   109.86159310   120.51803820
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ C      0   0   0     0.000000000000     0.00000000     0.00000000
+ N      1   0   0     2.488042216654     0.00000000     0.00000000
+ C      2   1   0     2.534946770995   117.52915770     0.00000000
+ N      3   2   1     2.534888266738   126.10216778     0.00000000
+ C      4   3   2     2.488117153581   117.52598041     0.00000000
+ N      5   4   3     2.638124364942   119.42247091     0.00000000
+ C      6   5   4     2.638156977395   119.99989913   179.99956388
+ N      7   6   5     2.488108151618   119.42518872     0.00000000
+ C      8   7   6     2.534923510160   117.52608396     0.00000000
+ N      5   4   3     2.488042962144   121.15829016   179.99956101
+ N      7   6   5     2.488079748372   119.42054755   179.99975447
+ C     11   7   6     2.534939211719   117.52980336     0.00000000
+ N      1   2   3     2.488078110729   121.15672233   179.99981892
+ N     12  11   7     2.543328857588   116.94550898   180.00064300
+ N      3   2   1     2.543353278191   116.93832540   180.00007312
+ N      9   8   7     2.543424306176   116.95900224   179.99940437
+ C     15   3   2     2.732686682334   122.26558119   180.00094479
+ C     15   3   2     2.732744518631   122.22307155     0.00000000
+ C     16   9   8     2.732805655707   122.25648214   179.99956700
+ C     16   9   8     2.732733278307   122.28055904     0.00000000
+ C     14  12  11     2.732701835313   122.22853149     0.00000000
+ C     14  12  11     2.732673222102   122.24395596   179.99742446
+ H     22  14  12     2.048815903777   109.81527194     0.00000000
+ H     22  14  12     2.066803837455   109.87415622   239.49285082
+ H     22  14  12     2.066808259892   109.87400451   120.50903903
+ H     21  14  12     2.048835810975   109.79464793     0.00000000
+ H     21  14  12     2.066784722754   109.87317605   239.48475598
+ H     21  14  12     2.066790766975   109.87440885   120.49626693
+ H     18  15   3     2.048822580463   109.79325895     0.00000000
+ H     18  15   3     2.066805372277   109.87051992   239.49916583
+ H     18  15   3     2.066793576167   109.86970562   120.51630278
+ H     17  15   3     2.048722528475   109.84281208     0.00000000
+ H     17  15   3     2.066807599262   109.86895137   239.47980835
+ H     17  15   3     2.066797472935   109.86956557   120.50487308
+ H     20  16   9     2.048611914510   109.87460414     0.00000000
+ H     20  16   9     2.066804196064   109.86155600   239.47974888
+ H     20  16   9     2.066804989997   109.86157450   120.51992612
+ H     19  16   9     2.048683025269   109.85256603     0.00000000
+ H     19  16   9     2.066805510935   109.86213628   239.48098093
+ H     19  16   9     2.066815109290   109.86159310   120.51803820
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type C   : 7s4p1d contracted to 3s2p1d pattern {511/31/1}
+ Group   2 Type N   : 7s4p1d contracted to 3s2p1d pattern {511/31/1}
+ Group   3 Type H   : 4s1p contracted to 2s1p pattern {31/1}
+
+Atom   0C    basis set group =>   1
+Atom   1N    basis set group =>   2
+Atom   2C    basis set group =>   1
+Atom   3N    basis set group =>   2
+Atom   4C    basis set group =>   1
+Atom   5N    basis set group =>   2
+Atom   6C    basis set group =>   1
+Atom   7N    basis set group =>   2
+Atom   8C    basis set group =>   1
+Atom   9N    basis set group =>   2
+Atom  10N    basis set group =>   2
+Atom  11C    basis set group =>   1
+Atom  12N    basis set group =>   2
+Atom  13N    basis set group =>   2
+Atom  14N    basis set group =>   2
+Atom  15N    basis set group =>   2
+Atom  16C    basis set group =>   1
+Atom  17C    basis set group =>   1
+Atom  18C    basis set group =>   1
+Atom  19C    basis set group =>   1
+Atom  20C    basis set group =>   1
+Atom  21C    basis set group =>   1
+Atom  22H    basis set group =>   3
+Atom  23H    basis set group =>   3
+Atom  24H    basis set group =>   3
+Atom  25H    basis set group =>   3
+Atom  26H    basis set group =>   3
+Atom  27H    basis set group =>   3
+Atom  28H    basis set group =>   3
+Atom  29H    basis set group =>   3
+Atom  30H    basis set group =>   3
+Atom  31H    basis set group =>   3
+Atom  32H    basis set group =>   3
+Atom  33H    basis set group =>   3
+Atom  34H    basis set group =>   3
+Atom  35H    basis set group =>   3
+Atom  36H    basis set group =>   3
+Atom  37H    basis set group =>   3
+Atom  38H    basis set group =>   3
+Atom  39H    basis set group =>   3
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type C   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   2 Type N   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   3 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+
+Atom   0C    basis set group =>   1
+Atom   1N    basis set group =>   2
+Atom   2C    basis set group =>   1
+Atom   3N    basis set group =>   2
+Atom   4C    basis set group =>   1
+Atom   5N    basis set group =>   2
+Atom   6C    basis set group =>   1
+Atom   7N    basis set group =>   2
+Atom   8C    basis set group =>   1
+Atom   9N    basis set group =>   2
+Atom  10N    basis set group =>   2
+Atom  11C    basis set group =>   1
+Atom  12N    basis set group =>   2
+Atom  13N    basis set group =>   2
+Atom  14N    basis set group =>   2
+Atom  15N    basis set group =>   2
+Atom  16C    basis set group =>   1
+Atom  17C    basis set group =>   1
+Atom  18C    basis set group =>   1
+Atom  19C    basis set group =>   1
+Atom  20C    basis set group =>   1
+Atom  21C    basis set group =>   1
+Atom  22H    basis set group =>   3
+Atom  23H    basis set group =>   3
+Atom  24H    basis set group =>   3
+Atom  25H    basis set group =>   3
+Atom  26H    basis set group =>   3
+Atom  27H    basis set group =>   3
+Atom  28H    basis set group =>   3
+Atom  29H    basis set group =>   3
+Atom  30H    basis set group =>   3
+Atom  31H    basis set group =>   3
+Atom  32H    basis set group =>   3
+Atom  33H    basis set group =>   3
+Atom  34H    basis set group =>   3
+Atom  35H    basis set group =>   3
+Atom  36H    basis set group =>   3
+Atom  37H    basis set group =>   3
+Atom  38H    basis set group =>   3
+Atom  39H    basis set group =>   3
+
+
+           ************************************************************
+           *        Program running with 4 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+------------------------------------------------------------------------------
+                             ORCA STARTUP CALCULATIONS
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021, v3 2022-2024                                           
+------------------------------------------------------------------------------
+
+
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     40
+Number of basis functions                   ...    398
+Number of shells                            ...    186
+Maximum angular momentum                    ...      2
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Prescreening option                         ... SCHWARTZ
+   Thresh                                   ... 2.500e-11
+   Tcut                                     ... 2.500e-12
+   Tpresel                                  ... 2.500e-12 
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... Long Range
+   Mu parameter                             ... 1.750e-01
+   Scaling (regular/separated)              ... 0.000e+00 1.000e+00
+Robust (split-)RI terms used:
+  metric    (central integrals)             ... YES
+  density   (r.h.s.  integrals)             ... YES
+  potential (l.h.s.  integrals)             ... YES
+Multipole approximations                    ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+CABS basis                                  ... NOT available
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...   1276
+   # of shells in Aux-J                     ...    420
+   Maximum angular momentum in Aux-J        ...      4
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+
+Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 186
+   => SHARK Basis and OBASIS are compatible. Storing Pre-screening
+Shell pair information
+Shell pair cut-off parameter TPreSel        ...   2.5e-12
+Total number of shell pairs                 ...     17391
+Shell pairs after pre-screening             ...     11896
+Total number of primitive shell pairs       ...     63175
+Primitive shell pairs kept                  ...     27761
+          la=0 lb=0:   3666 shell pairs
+          la=1 lb=0:   4398 shell pairs
+          la=1 lb=1:   1378 shell pairs
+          la=2 lb=0:   1441 shell pairs
+          la=2 lb=1:    865 shell pairs
+          la=2 lb=2:    148 shell pairs
+
+Checking whether 4 symmetric matrices of dimension 398 fit in memory
+:Max Core in MB      =  12000.00
+ MB in use           =     18.21
+ MB left             =  11981.79
+ MB needed           =      2.42
+ Data fit in memory  = YES
+Calculating RI/J V-Matrix + Cholesky decomp.... done (  0.1 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=   1856.117565505115 Eh
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 8.412e-04
+Time for diagonalization                   ...    0.015 sec
+Threshold for overlap eigenvalues          ... 1.000e-07
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.007 sec
+Total time needed                          ...    0.023 sec
+
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...   189166
+Total number of batches                      ...     2974
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     4729
+
+--------------------
+COSX GRID GENERATION
+--------------------
+
+GRIDX 1
+-------
+General Integration Accuracy     IntAcc      ... 3.816
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 1 (Lebedev-50)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...    24145
+Total number of batches                      ...      215
+Average number of points per batch           ...      112
+Average number of grid points per atom       ...      604
+UseSFitting                                  ... on
+
+GRIDX 2
+-------
+General Integration Accuracy     IntAcc      ... 4.020
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...    52149
+Total number of batches                      ...      426
+Average number of points per batch           ...      122
+Average number of grid points per atom       ...     1304
+UseSFitting                                  ... on
+
+GRIDX 3
+-------
+General Integration Accuracy     IntAcc      ... 4.338
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 3 (Lebedev-194)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...   114247
+Total number of batches                      ...      915
+Average number of points per batch           ...      124
+Average number of grid points per atom       ...     2856
+UseSFitting                                  ... on
+Grids setup in   2.4 sec
+Initializing property integral containers    ... done (  0.0 sec)
+
+SHARK setup successfully completed in   2.6 seconds
+
+Maximum memory used throughout the entire STARTUP-calculation: 56.3 MB
+
+
+           ************************************************************
+           *        Program running with 4 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Density Functional     Method          .... DFT(GTOs)
+  Functional kind                       .... Exchange-Correlation
+  Functional name                       .... Long-range corrected PBE (LC-wPBE) by Vydrov and Scuseria
+  Functional family                     .... Hybrid GGA
+  Functional refs                              
+    [ 0] O. A. Vydrov and G. E. Scuseria.,  J. Chem. Phys. 125, 234109 (2006), doi: 10.1063/1.2409292
+  Fraction of HF Exchange (short range) .... 0.0000
+  Fraction of HF Exchange ( int64 range )  .... 1.0000
+  Range separation parameter mu         .... 0.1750
+  Functional external parameters        .... 3
+    Parameter  0 _alpha     =  1.000000e+00 : Fraction of Hartree-Fock exchange
+    Parameter  1 _beta      = -1.000000e+00 : Fraction of short-range exact exchange
+    Parameter  2 _omega     =  1.750000e-01 : Range separation constant
+ Long-range corrected/Screened/Range-Separated Hybrid DFT is turned on
+   Amount of maximum screened exact exchange              ....  1.000000
+   Range separation parameter mu (erf(mu*r12)/r12)        ....  0.175000
+ RI-approximation to the Coulomb term is turned on
+   Number of AuxJ basis functions       .... 1276
+   RIJ-COSX (HFX calculated with COS-X)).... on
+
+
+General Settings:
+ Integral files         IntName         .... orca
+ Hartree-Fock type      HFTyp           .... UHF
+ Total Charge           Charge          ....    0
+ Multiplicity           Mult            ....    3
+ Number of Electrons    NEL             ....  160
+ Basis Dimension        Dim             ....  398
+ Nuclear Repulsion      ENuc            ....   1856.1175655051 Eh
+
+Convergence Acceleration:
+ AO-DIIS                CNVDIIS         .... off
+ MO-DIIS                CNVKDIIS        .... off
+ Trust-Rad. Augm. Hess. CNVTRAH         .... off
+ SOSCF                 CNVSOSCF           .... on
+   Start iteration     SOSCFMaxIt         ....   150
+   Startup grad/error  SOSCFStart         ....  0.003300
+   Hessian update      SOSCFHessUp        .... L-SR1
+   Autom. constraints  SOSCFAutoConstrain .... off
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.0000
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   250
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+
+---------------------
+INITIAL GUESS: MOREAD
+---------------------
+Guess MOs are being read from file: inp_orb.gbw
+Input Geometry matches current geometry (good)
+Input basis set matches current basis set (good)
+MOs were renormalized
+MOs were reorthogonalized (Cholesky)
+                      ------------------
+                      INITIAL GUESS DONE (   0.1 sec)
+                      ------------------
+             **** ENERGY FILE WAS UPDATED (orca.en.tmp) ****
+Finished Guess after   0.3 sec
+Maximum memory used throughout the entire GUESS-calculation: 28.1 MB
+
+
+           ************************************************************
+           *        Program running with 4 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+
+-------------------------------------------------------------------------------------------
+                                      ORCA LEAN-SCF
+                              memory conserving SCF solver
+-------------------------------------------------------------------------------------------
+
+-------------------------------
+DELTA-SCF INITIAL CONFIGURATION
+-------------------------------
+
+Alpha: 1.00 1.00 1.00 1.00 1.00 0.00 1.00 0.00 0.00 0.00 
+Beta : 1.00 1.00 1.00 0.00 1.00 0.00 0.00 0.00 0.00 0.00 
+
+Hessian update                             ... L-SR1
+Aufbau metric                              ... PMOM
+Keep initial reference                     ... true
+
+-------------------------------------S-C-F---------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     Damp  Time(sec)
+---------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+    1    -1013.8394750408049276     0.00e+00  0.00e+00  0.00e+00  4.29e-02    10.3
+               *** Restarting incremental Fock matrix formation ***
+               *** Scaled step length from 0.668855 to 0.200000 ***
+    2    -1013.8394750408049276     0.00e+00  1.12e-03  3.64e-02  4.29e-02    10.8
+               *** Scaled step length from 0.292022 to 0.200000 ***
+    3    -1013.8698802668138796    -3.04e-02  1.26e-03  2.34e-02  1.40e-02     9.7
+    4    -1013.8736030055586070    -3.72e-03  6.36e-04  1.47e-02  7.36e-03     9.1
+    5    -1013.8746048113173401    -1.00e-03  1.94e-04  6.63e-03  6.27e-03     8.5
+               *** Scaled step length from 2.339276 to 0.200000 ***
+    6    -1013.8750217404560772    -4.17e-04  9.49e-04  2.30e-02  5.53e-03     8.0
+               *** Scaled step length from 1.141034 to 0.200000 ***
+    7    -1013.8745517976888095     4.70e-04  9.84e-04  2.16e-02  1.15e-02     8.8
+               *** Scaled step length from 0.649574 to 0.200000 ***
+    8    -1013.8749832090086329    -4.31e-04  9.49e-04  2.13e-02  5.87e-03     8.8
+               *** Scaled step length from 0.369010 to 0.200000 ***
+    9    -1013.8753124835600374    -3.29e-04  9.58e-04  2.10e-02  3.27e-03     8.9
+   10    -1013.8752936371163287     1.88e-05  4.67e-04  7.91e-03  7.15e-03     8.8
+   11    -1013.8754742474704926    -1.81e-04  1.57e-04  3.50e-03  6.70e-03     8.4
+   12    -1013.8755044498632287    -3.02e-05  2.52e-04  4.76e-03  7.06e-03     7.8
+   13    -1013.8754767187235757     2.77e-05  3.14e-04  6.72e-03  7.36e-03     8.1
+   14    -1013.8753863584768169     9.04e-05  9.70e-04  1.61e-02  6.62e-03     8.2
+   15    -1013.8749057873130823     4.81e-04  9.22e-04  1.92e-02  3.75e-03     8.7
+   16    -1013.8747409849240739     1.65e-04  2.76e-04  6.94e-03  6.24e-03     8.7
+               *** Scaled step length from 0.203372 to 0.200000 ***
+   17    -1013.8748673092552508    -1.26e-04  1.21e-03  2.68e-02  6.57e-03     8.1
+   18    -1013.8746820178550934     1.85e-04  5.33e-04  1.10e-02  3.75e-03     8.8
+   19    -1013.8748280202837577    -1.46e-04  7.79e-05  2.12e-03  3.74e-03     8.4
+   20    -1013.8748147867402167     1.32e-05  7.38e-05  1.41e-03  4.23e-03     7.3
+   21    -1013.8748261405673929    -1.14e-05  4.02e-05  9.11e-04  3.67e-03     7.4
+               *** Restarting incremental Fock matrix formation ***
+   22    -1013.8748232224409094     2.92e-06  1.13e-04  3.99e-03  3.69e-03    10.8
+               *** Scaled step length from 0.338268 to 0.200000 ***
+   23    -1013.8747452692412025     7.80e-05  1.19e-03  3.98e-02  4.55e-03     7.6
+   24    -1013.8739817952766771     7.63e-04  6.63e-04  2.48e-02  4.43e-03     9.0
+   25    -1013.8751813425881210    -1.20e-03  6.63e-04  1.38e-02  9.39e-04     8.7
+               *** Scaled step length from 0.262449 to 0.200000 ***
+   26    -1013.8745201202048065     6.61e-04  9.21e-04  1.88e-02  4.99e-03     8.6
+               *** Scaled step length from 3.820401 to 0.200000 ***
+   27    -1013.8752565079282704    -7.36e-04  1.05e-03  2.20e-02  7.37e-04     8.8
+               *** Scaled step length from 0.549774 to 0.200000 ***
+   28    -1013.8756248842485093    -3.68e-04  1.02e-03  2.10e-02  2.41e-03     8.8
+   29    -1013.8755949870599125     2.99e-05  6.69e-04  1.61e-02  4.96e-03     8.8
+   30    -1013.8758694497225861    -2.74e-04  7.31e-05  1.60e-03  1.64e-03     8.6
+               *** Scaled step length from 10.854973 to 0.200000 ***
+   31    -1013.8758238220095791     4.56e-05  1.10e-03  2.59e-02  1.69e-03     7.3
+               *** Scaled step length from 0.667488 to 0.200000 ***
+   32    -1013.8750747190094899     7.49e-04  1.10e-03  2.60e-02  2.43e-03     8.8
+               *** Scaled step length from 0.467836 to 0.200000 ***
+   33    -1013.8758346698393780    -7.60e-04  1.09e-03  2.68e-02  1.58e-03     8.8
+   34    -1013.8763121515482908    -4.77e-04  9.34e-04  2.21e-02  2.43e-03     8.8
+   35    -1013.8764929506589851    -1.81e-04  2.65e-04  5.99e-03  3.20e-03     8.7
+   36    -1013.8765320733425597    -3.91e-05  1.30e-04  3.20e-03  2.83e-03     8.1
+               *** Scaled step length from 0.285573 to 0.200000 ***
+   37    -1013.8765243810223637     7.69e-06  9.02e-04  2.97e-02  2.88e-03     7.7
+   38    -1013.8765052213873332     1.92e-05  9.47e-04  2.61e-02  2.94e-03     8.8
+               *** Scaled step length from 0.385026 to 0.200000 ***
+   39    -1013.8761356393977167     3.70e-04  1.04e-03  3.24e-02  6.59e-03     8.8
+   40    -1013.8764348233519286    -2.99e-04  4.85e-04  1.37e-02  2.93e-03     8.8
+   41    -1013.8764846338178813    -4.98e-05  1.93e-04  5.81e-03  2.06e-03     8.4
+               *** Restarting incremental Fock matrix formation ***
+               *** Scaled step length from 1.127293 to 0.200000 ***
+   42    -1013.8765176576046088    -3.30e-05  8.64e-04  3.05e-02  2.32e-03    10.8
+               *** Scaled step length from 0.813764 to 0.200000 ***
+   43    -1013.8768231767733141    -3.06e-04  8.52e-04  2.82e-02  3.15e-03     8.7
+   44    -1013.8767787585995848     4.44e-05  5.16e-04  1.68e-02  7.42e-03     8.7
+   45    -1013.8769629033124602    -1.84e-04  9.37e-05  3.56e-03  4.15e-03     8.5
+               *** Scaled step length from 0.228798 to 0.200000 ***
+   46    -1013.8770034392352954    -4.05e-05  9.38e-04  2.67e-02  4.30e-03     7.5
+               *** Scaled step length from 2.967214 to 0.200000 ***
+   47    -1013.8765220657512600     4.81e-04  8.85e-04  3.13e-02  4.21e-03     8.8
+               *** Scaled step length from 0.929036 to 0.200000 ***
+   48    -1013.8760604171850446     4.62e-04  9.01e-04  2.98e-02  5.75e-03     8.8
+               *** Scaled step length from 0.693383 to 0.200000 ***
+   49    -1013.8765506270635797    -4.90e-04  9.05e-04  2.87e-02  3.77e-03     8.9
+               *** Scaled step length from 0.324386 to 0.200000 ***
+   50    -1013.8769969375828168    -4.46e-04  8.20e-04  3.09e-02  3.94e-03     8.8
+               *** Scaled step length from 0.950009 to 0.200000 ***
+   51    -1013.8747942670831890     2.20e-03  8.87e-04  2.94e-02  9.16e-03     8.9
+   52    -1013.8758543237306640    -1.06e-03  6.54e-04  1.51e-02  7.16e-03     8.8
+               *** Scaled step length from 0.789146 to 0.200000 ***
+   53    -1013.8774250038134142    -1.57e-03  9.26e-04  2.73e-02  3.68e-03     8.7
+               *** Scaled step length from 0.972511 to 0.200000 ***
+   54    -1013.8767459850289470     6.79e-04  9.32e-04  2.80e-02  4.23e-03     8.8
+               *** Scaled step length from 0.753291 to 0.200000 ***
+   55    -1013.8773114194220852    -5.65e-04  9.23e-04  2.22e-02  4.29e-03     8.8
+   56    -1013.8774504793816504    -1.39e-04  4.29e-04  9.95e-03  6.57e-03     8.8
+   57    -1013.8776115295729596    -1.61e-04  4.15e-04  9.16e-03  3.65e-03     8.4
+   58    -1013.8775433192211040     6.82e-05  3.64e-04  9.55e-03  4.61e-03     8.4
+               *** Scaled step length from 2.979602 to 0.200000 ***
+   59    -1013.8775324929777071     1.08e-05  9.12e-04  2.19e-02  5.42e-03     8.3
+   60    -1013.8769390038112306     5.93e-04  7.95e-04  2.00e-02  4.95e-03     8.8
+   61    -1013.8775095498897372    -5.71e-04  3.89e-05  9.26e-04  5.34e-03     8.8
+               *** Restarting incremental Fock matrix formation ***
+   62    -1013.8774950860313311     1.45e-05  4.18e-04  1.04e-02  5.44e-03    10.7
+               *** Scaled step length from 0.327382 to 0.200000 ***
+   63    -1013.8776372937134056    -1.42e-04  9.41e-04  2.23e-02  4.37e-03     8.4
+               *** Scaled step length from 0.288232 to 0.200000 ***
+   64    -1013.8758531902083178     1.78e-03  9.46e-04  2.08e-02  6.19e-03     8.8
+               *** Scaled step length from 0.204745 to 0.200000 ***
+   65    -1013.8776290065081866    -1.78e-03  9.66e-04  2.18e-02  3.57e-03     8.9
+   66    -1013.8778989817353704    -2.70e-04  1.24e-04  3.09e-03  2.08e-03     8.8
+MOM changed the orbital occupation numbers
+   67    -1013.8780217851460748    -1.23e-04  3.74e-03  1.14e-01  1.91e-03     7.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.636985 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   68    -1013.8729981123626658     5.02e-03  5.31e-03  1.25e-01  2.64e-02     9.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.511431 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   69    -1013.6970129765552429     1.76e-01  6.34e-03  1.66e-01  4.17e-02     9.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.671048 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   70    -1013.6858792615141738     1.11e-02  8.79e-03  1.89e-01  3.98e-02     9.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.549380 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   71    -1013.6947347999205249    -8.86e-03  3.65e-02  9.03e-01  2.97e-02     9.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.851878 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   72    -1013.5710899518755923     1.24e-01  4.93e-02  1.93e+00  3.86e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.517062 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   73    -1013.5961306451015389    -2.50e-02  4.92e-02  1.57e+00  1.85e-02     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.776425 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   74    -1013.5938453441428919     2.29e-03  3.66e-02  1.41e+00  3.37e-02     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.707157 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   75    -1013.5583026328815777     3.55e-02  1.28e-02  1.65e-01  8.19e-02     9.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.656140 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   76    -1013.5502909575327521     8.01e-03  6.00e-02  3.26e+00  8.19e-02     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.689403 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   77    -1013.4283161940923037     1.22e-01  8.19e-02  3.21e+00  1.09e-01    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.576683 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   78    -1013.3579363498913608     7.04e-02  7.95e-02  4.07e+00  4.62e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.928948 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   79    -1013.1475820518965065     2.10e-01  6.16e-02  1.98e+00  4.72e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.392743 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   80    -1013.3207586560549771    -1.73e-01  5.15e-02  8.40e-01  4.42e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.472176 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   81    -1013.2722166563064548     4.85e-02  5.06e-02  8.39e-01  9.19e-02    10.4
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.128617 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   82    -1013.4516953677336915    -1.79e-01  2.91e-02  6.14e-01  9.15e-02    10.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.544032 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   83    -1013.3305949873185909     1.21e-01  4.33e-02  1.18e+00  3.27e-02     9.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.711947 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   84    -1013.3259509031661310     4.64e-03  5.31e-02  1.23e+00  5.17e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.406625 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   85    -1013.5188242092001474    -1.93e-01  9.25e-02  3.28e+00  2.36e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.708830 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   86    -1013.5383449432499674    -1.95e-02  9.10e-02  3.22e+00  2.48e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.658591 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   87    -1013.5090928762676867     2.93e-02  4.97e-02  2.20e+00  3.04e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.405637 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   88    -1013.4917086081679827     1.74e-02  4.67e-02  1.77e+00  6.84e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.789257 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   89    -1013.4538252368186022     3.79e-02  4.17e-02  1.34e+00  8.86e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.117132 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   90    -1013.4152192609678877     3.86e-02  4.28e-02  1.05e+00  1.05e-01     9.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.769782 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   91    -1013.4237195225066444    -8.50e-03  4.39e-02  1.12e+00  8.61e-02     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.978813 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   92    -1013.4152711935823845     8.45e-03  4.45e-02  1.15e+00  9.80e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.807924 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   93    -1013.4545425742701354    -3.93e-02  6.12e-02  1.82e+00  8.95e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.137588 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   94    -1013.4151908726432794     3.94e-02  5.39e-02  1.82e+00  1.06e-01    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.237245 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   95    -1013.4271889231288242    -1.20e-02  2.90e-02  8.22e-01  1.10e-01    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.830421 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   96    -1013.3948926892865074     3.23e-02  5.33e-02  1.31e+00  9.02e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.798082 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   97    -1013.4180766888505332    -2.32e-02  6.40e-02  1.53e+00  8.90e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.163590 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+   98    -1013.3826263167341040     3.55e-02  6.72e-02  2.64e+00  1.07e-01    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.214426 to 0.200000 ***
+MOM changed the orbital occupation numbers
+   99    -1013.4103346946592410    -2.77e-02  5.88e-02  2.26e+00  1.10e-01    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.612398 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  100    -1013.3562074283520360     5.41e-02  8.10e-02  3.95e+00  7.90e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.210151 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  101    -1013.4061185412931536    -4.99e-02  1.08e-01  4.15e+00  1.10e-01    10.4
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.384182 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  102    -1013.3620742839627837     4.40e-02  9.60e-02  4.82e+00  1.16e-01    11.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.013261 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  103    -1013.3970345867940068    -3.50e-02  9.36e-02  4.82e+00  9.99e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.296651 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  104    -1013.3501857550584191     4.68e-02  8.88e-02  3.98e+00  1.14e-01    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.839512 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  105    -1013.3194250071112492     3.08e-02  7.84e-02  2.11e+00  9.12e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.210843 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  106    -1013.2676902081891512     5.17e-02  7.17e-02  1.41e+00  1.09e-01    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.877927 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  107    -1013.3009963694487396    -3.33e-02  1.11e-01  7.53e+00  9.07e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.691863 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  108    -1013.2553717890607459     4.56e-02  1.38e-01  7.58e+00  1.16e-01    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.550618 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  109    -1013.2871566136807360    -3.18e-02  1.40e-01  8.33e+00  1.01e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.342506 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  110    -1013.2990245855264675    -1.19e-02  1.22e-01  4.40e+00  8.02e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.949614 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  111    -1013.1209179697495983     1.78e-01  8.91e-02  3.77e+00  3.96e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.146452 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  112    -1013.1240233641681243    -3.11e-03  6.36e-02  3.77e+00  5.46e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.972838 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  113    -1013.7856975394008714    -6.62e-01  6.45e-02  3.72e+00  8.42e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.609640 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  114    -1013.1608882240909679     6.25e-01  1.21e-01  5.87e+00  4.11e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.737001 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  115    -1012.1565050780366164     1.00e+00  1.79e-01  7.69e+00  8.96e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.435681 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  116    -1012.2964942642090591    -1.40e-01  1.59e-01  7.31e+00  7.19e-02    10.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.513430 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  117    -1012.4885066442641346    -1.92e-01  1.50e-01  5.38e+00  5.18e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.457286 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  118    -1012.5856291040256565    -9.71e-02  1.29e-01  3.90e+00  4.78e-02    10.7
+                            *** Restarting Hessian update ***
+MOM changed the orbital occupation numbers
+  119    -1012.6757824675903521    -9.02e-02  1.03e-01  2.83e+00  2.54e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.475560 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  120    -1012.3271162688040476     3.49e-01  9.27e-02  2.17e+00  4.09e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.731738 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  121    -1012.2063290822804902     1.21e-01  1.19e-01  3.83e+00  7.67e-02    10.6
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.308540 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  122    -1012.4111177356769531    -2.05e-01  1.16e-01  3.17e+00  3.45e-02    11.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.428436 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  123    -1012.4234414787549667    -1.23e-02  1.13e-01  5.04e+00  4.82e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.462182 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  124    -1012.4152143761009484     8.23e-03  1.15e-01  4.76e+00  2.99e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.409865 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  125    -1012.6298660382369690    -2.15e-01  8.41e-02  5.35e+00  2.28e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.441140 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  126    -1012.9453237401560273    -3.15e-01  5.28e-02  2.45e+00  2.20e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.656824 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  127    -1013.5631972437697641    -6.18e-01  8.26e-02  4.37e+00  4.98e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.309514 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  128    -1013.2354777804732748     3.28e-01  5.15e-02  2.42e+00  3.50e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.679871 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  129    -1012.6441808982997372     5.91e-01  1.16e-01  5.42e+00  4.54e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.456541 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  130    -1012.6611310983937528    -1.70e-02  9.74e-02  4.43e+00  3.31e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.796864 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  131    -1012.4066581733939074     2.54e-01  9.23e-02  2.95e+00  4.83e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.357768 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  132    -1012.3683006083313103     3.84e-02  9.74e-02  2.36e+00  2.65e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.660884 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  133    -1012.7231026255392408    -3.55e-01  8.01e-02  2.41e+00  5.20e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.631388 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  134    -1012.9424783729880346    -2.19e-01  1.00e-01  4.57e+00  4.78e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.767361 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  135    -1012.7630066960430213     1.79e-01  1.12e-01  4.70e+00  4.71e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.885394 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  136    -1012.0638956314016923     6.99e-01  1.15e-01  4.18e+00  4.65e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.029440 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  137    -1011.3747659626544646     6.89e-01  2.05e-01  1.24e+01  7.68e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.063586 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  138    -1010.0234932663959171     1.35e+00  1.98e-01  9.89e+00  5.35e-02    10.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.122223 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  139    -1010.6292551749004360    -6.06e-01  9.65e-02  4.62e+00  4.90e-02    10.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.762433 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  140    -1012.0624911903144039    -1.43e+00  9.04e-02  4.69e+00  6.07e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.438256 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  141    -1011.1693622806403710     8.93e-01  1.58e-01  6.25e+00  3.74e-02    10.7
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.673250 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  142    -1011.3056914941319064    -1.36e-01  1.42e-01  4.83e+00  4.60e-02    11.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.607687 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  143    -1009.9099837853671033     1.40e+00  1.87e-01  6.40e+00  9.08e-02    10.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.538145 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  144    -1010.1713204317240979    -2.61e-01  1.54e-01  6.25e+00  1.44e-01    11.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.381293 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  145    -1010.7634857837667823    -5.92e-01  7.93e-02  2.20e+00  1.08e-01    10.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.991490 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  146    -1012.1250623158414328    -1.36e+00  8.85e-02  2.22e+00  7.14e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.901787 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  147    -1011.1488676434521494     9.76e-01  1.52e-01  5.49e+00  8.27e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.968161 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  148    -1011.6303044939556912    -4.81e-01  1.44e-01  4.86e+00  5.31e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.587658 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  149    -1012.2234670573182029    -5.93e-01  1.11e-01  4.75e+00  3.90e-02    10.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.708795 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  150    -1012.5070870530441880    -2.84e-01  1.10e-01  4.35e+00  3.05e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.810283 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  151    -1011.6182951776106620     8.89e-01  1.12e-01  3.83e+00  5.84e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.915025 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  152    -1011.5751244184605184     4.32e-02  1.33e-01  5.14e+00  5.57e-02    10.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.009282 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  153    -1012.5741425844410060    -9.99e-01  1.16e-01  5.19e+00  4.90e-02    10.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.504797 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  154    -1012.5447342110021509     2.94e-02  6.40e-02  1.97e+00  4.69e-02    10.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.652261 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  155    -1013.2431247370220717    -6.98e-01  7.05e-02  3.07e+00  5.74e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.670901 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  156    -1012.8021746161432475     4.41e-01  8.00e-02  3.33e+00  4.57e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.810132 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  157    -1012.7471056909369054     5.51e-02  8.93e-02  3.76e+00  5.27e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.470920 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  158    -1012.9400493907930922    -1.93e-01  8.41e-02  3.76e+00  2.10e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.263388 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  159    -1013.0967514562591987    -1.57e-01  6.74e-02  1.37e+00  2.73e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.460720 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  160    -1013.0697048656118113     2.70e-02  1.02e-01  5.20e+00  2.94e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.657341 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  161    -1012.7841382044891816     2.86e-01  9.59e-02  4.69e+00  5.46e-02    10.9
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.647975 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  162    -1012.9758521262053819    -1.92e-01  6.02e-02  1.89e+00  4.84e-02    11.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.499328 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  163    -1013.0440314453705923    -6.82e-02  5.72e-02  1.53e+00  2.14e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.348417 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  164    -1013.0351477718329534     8.88e-03  7.14e-02  2.11e+00  2.65e-02    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.275023 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  165    -1013.0470855314754317    -1.19e-02  6.83e-02  2.10e+00  5.33e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.343785 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  166    -1013.0120756100939161     3.50e-02  9.07e-02  4.82e+00  3.29e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.308252 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  167    -1012.9872117490633627     2.49e-02  1.42e-01  6.82e+00  2.63e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.430534 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  168    -1012.7231831208648600     2.64e-01  1.59e-01  7.75e+00  3.27e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.592013 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  169    -1012.8162659051865830    -9.31e-02  1.21e-01  7.50e+00  4.10e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.041774 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  170    -1012.9568048594017000    -1.41e-01  1.11e-01  7.75e+00  6.09e-02    10.6
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.431225 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  171    -1013.0581304743038800    -1.01e-01  1.31e-01  7.90e+00  2.72e-02    10.5
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.511526 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  172    -1013.0065528351835837     5.16e-02  8.28e-02  4.45e+00  6.60e-02    10.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.597933 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  173    -1013.5780443944765921    -5.71e-01  5.59e-02  2.01e+00  3.71e-02    10.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.571389 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  174    -1013.2687617190424589     3.09e-01  6.08e-03  1.59e-01  2.88e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.593887 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  175    -1013.5287946130085857    -2.60e-01  5.58e-02  2.00e+00  2.32e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.282942 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  176    -1013.6917922918676140    -1.63e-01  5.56e-02  1.98e+00  1.60e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.768562 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  177    -1013.5121008299613550     1.80e-01  5.52e-02  1.97e+00  3.08e-02    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.590420 to 0.200000 ***
+  178    -1013.7055864892984118    -1.93e-01  3.52e-03  1.00e-01  2.67e-02    10.1
+               *** Scaled step length from 0.938113 to 0.200000 ***
+  179    -1013.7067311290286398    -1.14e-03  3.67e-03  9.59e-02  4.58e-02     9.2
+               *** Scaled step length from 0.631436 to 0.200000 ***
+  180    -1013.7108489776694569    -4.12e-03  3.59e-03  8.28e-02  3.30e-02     9.2
+  181    -1013.7109916248748505    -1.43e-04  2.38e-03  7.38e-02  4.51e-02     9.2
+               *** Restarting incremental Fock matrix formation ***
+  182    -1013.7189048025059037    -7.91e-03  2.98e-03  8.55e-02  3.69e-02    10.9
+  183    -1013.7019076934300301     1.70e-02  6.72e-04  2.18e-02  6.15e-02     9.0
+               *** Scaled step length from 1.068394 to 0.200000 ***
+  184    -1013.6978450971294023     4.06e-03  3.09e-03  1.04e-01  6.70e-02     8.1
+               *** Scaled step length from 0.582215 to 0.200000 ***
+  185    -1013.7086405333141101    -1.08e-02  3.09e-03  6.12e-02  7.49e-02     9.2
+               *** Scaled step length from 0.453878 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  186    -1013.7171631261278435    -8.52e-03  5.38e-02  1.91e+00  6.23e-02     9.3
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 0.405379 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  187    -1013.5220133428717872     1.95e-01  5.29e-02  1.87e+00  1.83e-02    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.687837 to 0.200000 ***
+  188    -1013.7006789994591145    -1.79e-01  4.27e-03  1.05e-01  7.41e-02    10.0
+               *** Scaled step length from 0.430142 to 0.200000 ***
+  189    -1013.7296276875415515    -2.89e-02  2.47e-03  3.33e-02  5.62e-02     9.3
+               *** Scaled step length from 0.324082 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  190    -1013.7499793844156102    -2.04e-02  7.03e-03  1.59e-01  6.74e-02     9.4
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.198601 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  191    -1013.7437711007385133     6.21e-03  8.02e-03  1.59e-01  7.83e-02     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.543015 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  192    -1013.7453508575579235    -1.58e-03  1.06e-02  2.98e-01  7.45e-02     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.207135 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  193    -1013.7129869016505381     3.24e-02  1.20e-02  3.68e-01  1.08e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.540998 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  194    -1013.6767769092709841     3.62e-02  2.13e-02  5.25e-01  1.26e-01     9.7
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.467691 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  195    -1013.6936839626198434    -1.69e-02  2.12e-02  5.30e-01  1.22e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.514027 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  196    -1013.6815817876383790     1.21e-02  2.11e-02  5.37e-01  1.25e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.456254 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  197    -1013.6994666086936832    -1.79e-02  2.10e-02  5.41e-01  1.22e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.506562 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  198    -1013.6854311816216523     1.40e-02  2.09e-02  5.48e-01  1.24e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.464586 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  199    -1013.7037872286371112    -1.84e-02  2.08e-02  5.51e-01  1.22e-01    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.513358 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  200    -1013.6888421685650883     1.49e-02  2.08e-02  5.57e-01  1.25e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.484191 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  201    -1013.7073354404562906    -1.85e-02  2.06e-02  5.60e-01  1.23e-01    10.1
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.529687 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  202    -1013.6920602722955209     1.53e-02  2.06e-02  5.65e-01  1.26e-01    11.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.510436 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  203    -1013.7104149302920177    -1.84e-02  2.05e-02  5.68e-01  1.25e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.552075 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  204    -1013.6951879945784185     1.52e-02  2.04e-02  5.73e-01  1.27e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.540452 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  205    -1013.7131691194147152    -1.80e-02  2.03e-02  5.75e-01  1.26e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.578140 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  206    -1013.6982619733259980     1.49e-02  2.02e-02  5.79e-01  1.28e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.572356 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  207    -1013.7156702308859622    -1.74e-02  2.01e-02  5.81e-01  1.28e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.606277 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  208    -1013.7012896947423997     1.44e-02  2.01e-02  5.85e-01  1.29e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.604877 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  209    -1013.7179568634044244    -1.67e-02  1.99e-02  5.87e-01  1.29e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.635402 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  210    -1013.7042679447347382     1.37e-02  1.99e-02  5.91e-01  1.31e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.637148 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  211    -1013.7200528049372679    -1.58e-02  1.98e-02  5.92e-01  1.31e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.664774 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  212    -1013.7071899247455349     1.29e-02  1.97e-02  5.95e-01  1.32e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.668568 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  213    -1013.7219737683014955    -1.48e-02  1.96e-02  5.96e-01  1.33e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.693893 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  214    -1013.7100490225418525     1.19e-02  1.96e-02  6.00e-01  1.34e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.704187 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  215    -1013.7042402910985857     5.81e-03  1.95e-02  6.01e-01  1.32e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.730884 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  216    -1013.7131295712586052    -8.89e-03  1.95e-02  6.03e-01  1.36e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.740875 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  217    -1013.7234470281412086    -1.03e-02  1.94e-02  6.03e-01  1.36e-01    10.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.755225 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  218    -1013.7156042972953855     7.84e-03  1.93e-02  6.06e-01  1.37e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.759485 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  219    -1013.7258405410159412    -1.02e-02  1.92e-02  6.06e-01  1.37e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.780188 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  220    -1013.7179964623417163     7.84e-03  1.92e-02  6.09e-01  1.38e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.754373 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  221    -1013.7110333440193699     6.96e-03  1.91e-02  6.09e-01  1.35e-01    10.1
+               *** Restarting incremental Fock matrix formation ***
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.815161 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  222    -1013.7204415232120027    -9.41e-03  1.91e-02  6.11e-01  1.40e-01    11.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.820577 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  223    -1013.7268470127712590    -6.41e-03  1.90e-02  6.11e-01  1.40e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.834948 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  224    -1013.7227059535432545     4.14e-03  1.90e-02  6.13e-01  1.41e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.831881 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  225    -1013.7292097216611637    -6.50e-03  1.89e-02  6.13e-01  1.41e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.855485 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  226    -1013.7248247552731755     4.38e-03  1.88e-02  6.15e-01  1.42e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.803899 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  227    -1013.7150674954330043     9.76e-03  1.88e-02  6.14e-01  1.38e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.886867 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  228    -1013.7269387379249110    -1.19e-02  1.88e-02  6.16e-01  1.44e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.881641 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  229    -1013.7297483250138157    -2.81e-03  1.87e-02  6.15e-01  1.43e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.902234 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  230    -1013.7289736949535381     7.75e-04  1.86e-02  6.17e-01  1.44e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.887177 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  231    -1013.7319103399129290    -2.94e-03  1.85e-02  6.16e-01  1.43e-01    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.918536 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  232    -1013.7308337036463399     1.08e-03  1.85e-02  6.18e-01  1.45e-01    10.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.843673 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  233    -1013.7177077676149111     1.31e-02  1.74e-02  6.17e-01  1.40e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.879269 to 0.200000 ***
+MOM changed the orbital occupation numbers
+MOM changed the orbital occupation numbers
+  234    -1013.7268564540283933    -9.15e-03  1.84e-02  6.18e-01  1.42e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.941780 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  235    -1013.7252497166912235     1.61e-03  1.73e-02  6.18e-01  1.47e-01    10.1
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.961213 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  236    -1013.7355578325643819    -1.03e-02  1.72e-02  6.19e-01  1.47e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.940933 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  237    -1013.7277555857729112     7.80e-03  1.71e-02  6.17e-01  1.47e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.953385 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  238    -1013.7393038164661903    -1.15e-02  1.71e-02  6.18e-01  1.47e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.945562 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  239    -1013.7290703738760840     1.02e-02  1.70e-02  6.16e-01  1.47e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.949339 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  240    -1013.7422274059438223    -1.32e-02  1.70e-02  6.18e-01  1.47e-01     9.8
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.952637 to 0.200000 ***
+  241    -1013.7297869828382773     1.24e-02  1.05e-02  4.01e-01  1.48e-01     9.8
+               *** Restarting incremental Fock matrix formation ***
+               *** Scaled step length from 3.053003 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  242    -1013.6696487767305825     6.01e-02  2.47e-02  7.09e-01  1.52e-01    10.9
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.298778 to 0.200000 ***
+  243    -1013.7971913361718634    -1.28e-01  9.43e-03  3.58e-01  1.14e-01     9.8
+               *** Scaled step length from 2.952960 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  244    -1013.7476799862336065     4.95e-02  1.68e-02  6.14e-01  1.47e-01     9.0
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 2.972907 to 0.200000 ***
+  245    -1013.7301911386105076     1.75e-02  1.04e-02  3.99e-01  1.49e-01     9.7
+               *** Scaled step length from 3.048694 to 0.200000 ***
+  246    -1013.6696777995673528     6.05e-02  9.62e-03  3.70e-01  1.52e-01     9.0
+               *** Scaled step length from 2.566688 to 0.200000 ***
+  247    -1013.6134016892322052     5.63e-02  4.86e-03  1.48e-01  1.30e-01     9.0
+               *** Scaled step length from 0.892284 to 0.200000 ***
+MOM changed the orbital occupation numbers
+  248    -1013.6324748881822870    -1.91e-02  3.09e-02  1.07e+00  1.19e-01     9.2
+                            *** Restarting Hessian update ***
+               *** Scaled step length from 1.611468 to 0.200000 ***
+  249    -1013.7935975754219271    -1.61e-01  2.39e-03  5.07e-02  7.34e-02     9.9
+               *** Scaled step length from 1.761285 to 0.200000 ***
+  250    -1013.7815494208514338     1.20e-02  2.21e-03  3.46e-02  8.43e-02     9.1
+[file orca_leanscf/orca_leanscf.cpp, line 306, Process 2]: Error (ORCA_LEANSCF): unfortunately, the SCF has not converged. There may be a way out but we have to stop here 
+[file orca_leanscf/orca_leanscf.cpp, line 306, Process 3]: Error (ORCA_LEANSCF): unfortunately, the SCF has not converged. There may be a way out but we have to stop here 
+[file orca_leanscf/orca_leanscf.cpp, line 306, Process 1]: Error (ORCA_LEANSCF): unfortunately, the SCF has not converged. There may be a way out but we have to stop here 
+
+               *****************************************************
+               *                      ERROR                        *
+               *        SCF NOT CONVERGED AFTER 249 CYCLES         *
+               *****************************************************
+
+[file orca_leanscf/orca_leanscf.cpp, line 306, Process 0]: Error (ORCA_LEANSCF): unfortunately, the SCF has not converged. There may be a way out but we have to stop here 
+
+ORCA finished by error termination in LEANSCF
+Calling Command: mpirun -np 4  /home/mctc/software/orca/6.1.0/orca_leanscf_mpi orca.gbw orca 
+[file orca_tools/qcmsg.cpp, line 394]: 
+  .... aborting the run
+
