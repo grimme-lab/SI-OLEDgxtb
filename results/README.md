@@ -23,5 +23,5 @@ When using the reference data of a set, please cite the corresponding original w
   respect to the reference data (one sheet per set)
 - `NAH159_g-xTB_structures/` – NAH159 structures re-optimized with g-xTB,
   together with the original structures (see the README in that folder)
-- `RiBS_QE-g-xTB/` – RiBS structures, reference ADC(2) and CC2 data, and the
+- `RiBS69k_QE-g-xTB/` – RiBS69k structures, reference ADC(2) and CC2 data, and the
   computed QE-g-xTB@(Mixed) gaps (see the README in that folder)
