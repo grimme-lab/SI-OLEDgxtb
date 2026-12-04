@@ -1,7 +1,7 @@
 # Supplementary Material for: "Bright emitters, light computations: Screening TADF and INVEST emitters by excited-state extended general tight binding"
 ### Benedikt Bädorf, Jorge Arturo Campos Gonzalez Angulo, Andreas Hansen, Alán Aspuru-Guzik, Stefan Grimme, Thomas Froitzheim
-### Preprint: XXX
-### Paper: XXX
+### Preprint: [ChemRxiv, DOI: 10.26434/chemrxiv.15013339/v1](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013339/v1)
+### Paper: TBD
 ### Contact: froitzheim@uni-bonn.de
 
 This repository contains the supplementary material for the publication above:
